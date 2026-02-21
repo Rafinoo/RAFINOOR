@@ -28,70 +28,64 @@ th { background-color:#343a40; color:#fff; }
 tfoot td { font-weight:bold; background-color:#e9ecef; }
 .facebook-btn { margin-top: 15px; }
 
-/* Sticky Columns */
+/* Sticky Date & Site columns */
 #workTable th:nth-child(1), #workTable th:nth-child(2),
 #workTable td:nth-child(1), #workTable td:nth-child(2) {
-    position: sticky; left: 0; background: #f8f9fa; z-index: 5;
+    position: sticky;
+    left: 0;
+    background: #f8f9fa;
+    z-index: 5;
 }
 #workTable th:nth-child(2), #workTable td:nth-child(2){
-    left: 80px; z-index: 5; box-shadow: inset -3px 0 5px -5px rgba(0,0,0,0.3);
+    left: 80px;
+    z-index: 5;
+    box-shadow: inset -3px 0 5px -5px rgba(0,0,0,0.3);
 }
-
-.summary-box { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 5px; padding: 10px; margin-bottom: 15px; display: none; }
+.summary-box {
+    background: #e3f2fd;
+    border: 1px solid #90caf9;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 15px;
+    display: none; 
+}
 .summary-item { font-weight: bold; color: #0d47a1; margin-right: 15px; }
 
-[contenteditable="true"] { background-color: #fff9c4 !important; cursor: text; outline: 2px solid #ffb74d; caret-color: black; }
+[contenteditable="true"] {
+    background-color: #fff9c4 !important;
+    cursor: text;
+    outline: 2px solid #ffb74d;
+    caret-color: black;
+}
 
-/* --- MOBILE UI DESIGN FIX (As per Image) --- */
+/* --- MOBILE UI OPTIMIZATION (As per Image) --- */
 @media(max-width: 768px){ 
     .title-animate{font-size:24px;} 
     .container{padding:12px; margin: 10px auto; width: 95%;} 
+    table{font-size:12px;} 
     
-    /* Grid layout like your screenshot */
+    /* Input Fields Styling Like Image */
     .mobile-input-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        grid-template-columns: 1fr 1fr; /* Two columns like the photo */
+        gap: 10px;
     }
-    
+    .mobile-input-grid div {
+        width: 100%;
+    }
     input.form-control { 
         font-size: 16px !important; 
-        height: 52px;
-        border-radius: 12px; /* Curved corners like image */
+        height: 50px; /* Bigger touch area */
+        border-radius: 8px;
         border: 1px solid #ccc;
-        padding-right: 10px;
     }
-
-    /* Time Input Icon Fix: Force the clock icon to appear at the end like the image */
-    input[type="time"] {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+    .full-width-mobile {
+        grid-column: span 2;
     }
     
-    /* Ensures the native clock icon is positioned to the right */
-    input[type="time"]::-webkit-calendar-picker-indicator {
-        background: transparent;
-        bottom: 0; color: transparent; cursor: pointer; height: auto;
-        left: 0; position: absolute; right: 10px; top: 0; width: 30px;
-    }
-    
-    /* Visual Placeholder for the clock icon (looks like the L in circle in your image) */
-    .time-wrapper { position: relative; }
-    .time-wrapper::after {
-        content: '🕒'; /* Native clock icon style */
-        position: absolute;
-        right: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        pointer-events: none;
-        font-size: 18px;
-        color: #555;
-    }
-
-    .full-width-mobile { grid-column: span 2; }
-    #addForm .btn-success { height: 55px; border-radius: 12px; font-size: 18px; font-weight: bold; }
+    .summary-box { display: flex; flex-direction: column; gap: 5px; }
+    #workTable td:last-child { display: flex; flex-direction: column; gap: 5px; min-width: 80px; }
+    #addForm .btn-success { height: 50px; font-size: 18px; }
 }
 </style>
 </head>
@@ -160,16 +154,16 @@ tfoot td { font-weight:bold; background-color:#e9ecef; }
             <div class="col-md-2"><input type="date" id="date" class="form-control" required></div>
             <div class="col-md-2"><input type="text" id="site" class="form-control" placeholder="Site Code" required></div>
             
-            <div class="col-md-1 time-wrapper"><input type="time" id="st1" class="form-control"></div>
-            <div class="col-md-1 time-wrapper"><input type="time" id="sp1" class="form-control"></div>
-            <div class="col-md-1 time-wrapper"><input type="time" id="st2" class="form-control"></div>
-            <div class="col-md-1 time-wrapper"><input type="time" id="sp2" class="form-control"></div>
-            <div class="col-md-1 time-wrapper"><input type="time" id="st3" class="form-control"></div>
-            <div class="col-md-1 time-wrapper"><input type="time" id="sp3" class="form-control"></div>
-            <div class="col-md-1 time-wrapper"><input type="time" id="st4" class="form-control"></div>
-            <div class="col-md-1 time-wrapper"><input type="time" id="sp4" class="form-control"></div>
-            <div class="col-md-1 time-wrapper"><input type="time" id="st5" class="form-control"></div>
-            <div class="col-md-1 time-wrapper"><input type="time" id="sp5" class="form-control"></div>
+            <div class="col-md-1"><input type="time" id="st1" class="form-control"></div>
+            <div class="col-md-1"><input type="time" id="sp1" class="form-control"></div>
+            <div class="col-md-1"><input type="time" id="st2" class="form-control"></div>
+            <div class="col-md-1"><input type="time" id="sp2" class="form-control"></div>
+            <div class="col-md-1"><input type="time" id="st3" class="form-control"></div>
+            <div class="col-md-1"><input type="time" id="sp3" class="form-control"></div>
+            <div class="col-md-1"><input type="time" id="st4" class="form-control"></div>
+            <div class="col-md-1"><input type="time" id="sp4" class="form-control"></div>
+            <div class="col-md-1"><input type="time" id="st5" class="form-control"></div>
+            <div class="col-md-1"><input type="time" id="sp5" class="form-control"></div>
             
             <div class="col-md-2 full-width-mobile"><input type="text" id="operator" class="form-control" placeholder="Operator Name"></div>
             <div class="col-md-1 full-width-mobile"><button type="submit" class="btn btn-success w-100 m-0">Add Entry</button></div>
@@ -186,7 +180,7 @@ tfoot td { font-weight:bold; background-color:#e9ecef; }
 </div>
 
 <script>
-// JavaScript Logic (Exactly same as your request)
+// Logic remains 100% same
 let backgrounds=['https://images.unsplash.com/photo-1470770841072-f978cf4d019e','https://images.unsplash.com/photo-1441974231531-c6227db76b6e'];
 let bgIndex=0; 
 function changeBackground(){document.body.style.backgroundImage=`url('${backgrounds[bgIndex]}')`; bgIndex=(bgIndex+1)%backgrounds.length;} 
